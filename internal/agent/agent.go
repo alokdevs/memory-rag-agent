@@ -54,7 +54,7 @@ type Agent struct {
 
 func New() (*Agent, error) {
 	model := llm.NewOllama()
-	
+
 	memSize := 10
 	if sizeStr := os.Getenv("MEMORY_SIZE"); sizeStr != "" {
 		if size, err := strconv.Atoi(sizeStr); err == nil {
@@ -62,9 +62,9 @@ func New() (*Agent, error) {
 		}
 	}
 	mem := memory.NewShortTermMemory(memSize)
-	
+
 	summarizer := memory.NewSummarizer()
-	
+
 	tokenBudget := 3000
 	if budgetStr := os.Getenv("TOKEN_BUDGET"); budgetStr != "" {
 		if budget, err := strconv.Atoi(budgetStr); err == nil {
@@ -72,7 +72,7 @@ func New() (*Agent, error) {
 		}
 	}
 	tokenMgr := token.New(tokenBudget)
-	
+
 	docs := `
 Retrieval Augmented Generation combines retrieval with generation.
 
